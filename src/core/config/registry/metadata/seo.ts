@@ -35,9 +35,9 @@ export const seoMetadataOverrides: Record<string, RegisteredRuleMetadataOverride
         standardLabel: "Technical SEO best practice"
     },
     [RULE_IDS.seo.metaRobotsNoindex]: {
-        defaultSeverity: "warning",
-        title: "Meta robots contains noindex",
-        fix: "Remove noindex if the page should be discoverable by search engines.",
+        defaultSeverity: "recommendation",
+        title: "Meta robots requests no indexing",
+        fix: "Confirm that noindex matches the page's indexing policy; remove it only when this page should appear in search results.",
         docsSlug: "SEO-06",
         standardType: "heuristic",
         standardLabel: "Indexability best practice"

@@ -7,12 +7,29 @@ import {
     isLikelyAboveFoldPriorityImage,
 } from "./shared";
 
+function hasReservedPositionedContainer(img: HTMLImageElement): boolean {
+    const imagePosition = getComputedStyle(img).position;
+    if (imagePosition !== "absolute" && imagePosition !== "fixed") return false;
+
+    let parent = img.parentElement;
+    while (parent && parent !== document.body) {
+        const style = getComputedStyle(parent);
+        const width = parseFloat(style.width);
+        const height = parseFloat(style.height);
+        const hasExplicitBox = width > 0 && height > 0;
+        const hasAspectBox = style.aspectRatio !== "auto" && style.aspectRatio !== "" && (width > 0 || height > 0);
+        if (style.position !== "static" && (hasExplicitBox || hasAspectBox)) return true;
+        parent = parent.parentElement;
+    }
+    return false;
+}
+
 export function checkImageMissingDimensions(): AuditIssue[] {
     return collectImageIssues((img) => {
         const hasWidth = img.hasAttribute("width") || img.style.width;
         const hasHeight = img.hasAttribute("height") || img.style.height;
 
-        if (hasWidth && hasHeight) {
+        if ((hasWidth && hasHeight) || hasReservedPositionedContainer(img)) {
             return undefined;
         }
 

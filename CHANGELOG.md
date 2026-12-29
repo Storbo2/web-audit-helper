@@ -7,6 +7,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Corrected CLI report provenance so Playwright runs carry the real browser name/version, user agent, viewport, headless state, HTTP status, and load classification instead of jsdom host metadata.
+- Accepted explicit empty image alt text, accessible control names, modern-browser `nomodule` behavior, and fixed-width children contained by horizontal scrollers.
+- Generated valid queryable selectors for SVG elements and added context to noindex findings without treating intentional directives as errors.
+- Reduced ACC-05 to a form-targeting heuristic and taught ACC-21/IMG-01 to recognize declared focus-visible styles and reserved image containers.
+- Added unit and real Chromium regression coverage with an evidence report under `artifacts/chromium-regressions.json`.
+
 ## [2.1.1] - 2026-07-08
 
 ### Added

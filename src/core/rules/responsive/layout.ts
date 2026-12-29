@@ -14,6 +14,18 @@ function isElementHiddenFromViewport(el: HTMLElement, style: CSSStyleDeclaration
     );
 }
 
+function isContainedByHorizontalScroller(el: Element): boolean {
+    let parent = el.parentElement;
+    while (parent && parent !== document.body && parent !== document.documentElement) {
+        const overflowX = getComputedStyle(parent).overflowX;
+        if ((overflowX === "auto" || overflowX === "scroll" || overflowX === "overlay") && parent.scrollWidth > parent.clientWidth) {
+            return true;
+        }
+        parent = parent.parentElement;
+    }
+    return false;
+}
+
 function hasFocusableDescendant(el: HTMLElement): boolean {
     const focusableSelector = [
         "a[href]",
@@ -78,7 +90,7 @@ export function checkLargeFixedWidths(minWidthPx: number = 900, sampleLimit: num
                 style.position === "absolute" && htmlEl.children.length === 0 ||
                 style.zIndex && parseInt(style.zIndex) < 0;
 
-            if (hasExplicitWidth && !isDecorative) {
+            if (hasExplicitWidth && !isDecorative && !isContainedByHorizontalScroller(el)) {
                 issues.push({
                     rule: RULE_IDS.responsive.largeFixedWidth,
                     message: `Large fixed width detected (${Math.round(px)}px)`,

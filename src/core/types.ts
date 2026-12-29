@@ -27,4 +27,4 @@ export type {
     RuleTiming
 } from "./types/audit";
 
-export type { AuditReport, AuditReportComparison, AuditReportMeta, AuditReportScore, AuditReportStats } from "./types/report";
+export type { AuditExecutionMetadata, AuditReport, AuditReportComparison, AuditReportMeta, AuditReportScore, AuditReportStats } from "./types/report";

@@ -4,22 +4,22 @@ Category
 SEO
 
 Severity
-Warning
+Recommendation
 
 Type
 standard
 
 ## Problem
 
-The page includes a `noindex` directive in robots metadata.
+The page explicitly includes a `noindex` directive in robots metadata. WAH cannot infer whether that directive is intentional or conflicts with the site's indexing policy.
 
 ## Why it matters
 
-Search engines will avoid indexing the page, making it unavailable in search results.
+Search engines are instructed not to index the page. This can be intentional for private, temporary, or internal pages.
 
 ## How to fix
 
-Remove `noindex` when the page should be discoverable, or scope it only to non-public environments.
+Confirm that `noindex` matches the site's indexing policy. Remove it only when this page should appear in search results.
 
 ## Bad example
 

@@ -11,7 +11,7 @@ standard
 
 ## Problem
 
-An image is missing explicit `width` and `height` attributes.
+An image is missing explicit `width` and `height` attributes or styles, and WAH cannot find a positioned ancestor with a definite box that reserves its space.
 
 ## Why it matters
 
@@ -19,7 +19,7 @@ Without reserved space, layout shifts when images load, hurting visual stability
 
 ## How to fix
 
-Set intrinsic `width` and `height` attributes (or reserve equivalent aspect-ratio space via CSS).
+Set intrinsic `width` and `height` attributes, or reserve equivalent space using a definite container size or `aspect-ratio`. This is a static heuristic; WAH does not claim to measure real-user CLS.
 
 ## Bad example
 

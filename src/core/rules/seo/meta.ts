@@ -59,7 +59,12 @@ export function checkMissingCanonical(): AuditIssue[] {
 export function checkMetaRobotsNoindex(): AuditIssue[] {
     const metaRobots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     return metaRobots && (metaRobots.content || "").toLowerCase().includes("noindex")
-        ? [createSeoIssue(RULE_IDS.seo.metaRobotsNoindex, 'Meta robots contains "noindex" directive', "warning", metaRobots)]
+        ? [createSeoIssue(
+            RULE_IDS.seo.metaRobotsNoindex,
+            'Meta robots explicitly requests no indexing ("noindex"); confirm this matches the site indexing policy.',
+            "recommendation",
+            metaRobots
+        )]
         : [];
 }
 

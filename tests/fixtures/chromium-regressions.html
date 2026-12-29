@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WAH Chromium regressions</title>
+    <meta name="robots" content="noindex,follow">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; }
+        #wide-scroller { width: 360px; overflow-x: auto; }
+        #wide-track { width: 1374px; height: 1px; }
+        .outline-none { outline: none; }
+        .outline-none:focus-visible { outline: 3px solid #1456d8; outline-offset: 2px; }
+        #reserved-frame { position: relative; width: 100px; height: 80px; }
+        #reserved-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+        #unreserved-image { width: 100px; height: auto; }
+        .reserved-flow { position: relative; width: 100px; height: 80px; }
+        .reserved-flow img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    </style>
+    <script id="nomodule-script" src="data:text/javascript,window.__nomoduleExecuted%3Dtrue" nomodule></script>
+    <script id="blocking-script" src="data:text/javascript,window.__blockingExecuted%3Dtrue"></script>
+</head>
+<body>
+    <button id="focus-target" class="outline-none">Run</button>
+    <div id="images">
+        <img id="decorative-image" alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+        <img id="informative-image" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+        <a id="image-only-link" href="#"><img id="link-image" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="></a>
+        <a id="text-image-link" href="#"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">About</a>
+        <input aria-label="Search">
+        <div id="reserved-frame"><img id="reserved-image" alt="" src=""></div>
+        <img id="unreserved-image" alt="" src="">
+    </div>
+    <div id="wide-scroller"><div id="wide-track"></div></div>
+    <svg aria-label="Timeline"><text id="small-svg-label" style="font-size:9px">2026</text></svg>
+    <div id="reserved-flow" class="reserved-flow"><img id="late-reserved" alt=""></div>
+    <div id="after-reserved">After reserved image</div>
+    <div id="unreserved-flow"><img id="late-unreserved" alt=""></div>
+    <div id="after-unreserved">After unreserved image</div>
+</body>
+</html>

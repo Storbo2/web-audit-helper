@@ -5,7 +5,7 @@ export const performanceMetadataOverrides: Record<string, RegisteredRuleMetadata
     [RULE_IDS.performance.imageMissingDimensions]: {
         defaultSeverity: "warning",
         title: "Image missing width/height",
-        fix: "Set explicit width and height attributes on images to reduce layout shifts.",
+        fix: "Set width and height attributes, or reserve equivalent space in a positioned container with CSS.",
         docsSlug: "IMG-01",
         standardType: "web-dev",
         standardLabel: "Core Web Vitals - CLS"
@@ -61,7 +61,7 @@ export const performanceMetadataOverrides: Record<string, RegisteredRuleMetadata
     [RULE_IDS.performance.scriptWithoutDefer]: {
         defaultSeverity: "warning",
         title: "Head script without defer/async",
-        fix: "Add defer or async to non-critical scripts in head.",
+        fix: "Add defer or async to scripts in head that execute in this browser. Modern browsers skip classic scripts marked nomodule.",
         docsSlug: "PERF-04",
         standardType: "web-dev",
         standardLabel: "Render-blocking script best practice"

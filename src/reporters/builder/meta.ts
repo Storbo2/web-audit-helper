@@ -1,10 +1,11 @@
-import type { AuditReportMeta, RuntimeMode } from "../../core/types";
+import type { AuditExecutionMetadata, AuditReportMeta, RuntimeMode } from "../../core/types";
 import { getSettings, getActiveFilters, getActiveCategories } from "../../overlay/config/settings";
 import { getBreakpointInfo } from "../../utils/breakpoints";
 import { AUDIT_REPORT_CONTRACT_VERSION, WAH_MODE, WAH_VERSION } from "../constants";
 
 interface BuildReportMetaOptions {
     runtimeMode?: RuntimeMode;
+    execution?: AuditExecutionMetadata;
 }
 
 function buildRunId(): string {
@@ -52,10 +53,11 @@ function redactSensitiveParams(url: string): string {
 
 export function buildReportMeta(options: BuildReportMetaOptions = {}): AuditReportMeta {
     const settings = getSettings();
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    const width = options.execution?.viewport?.width ?? window.innerWidth;
+    const height = options.execution?.viewport?.height ?? window.innerHeight;
     const breakpointInfo = getBreakpointInfo(width);
     const runtimeMode = options.runtimeMode ?? "embedded";
+    const execution = options.execution;
     const targetUrl = redactSensitiveParams(window.location.href);
     const executedAt = new Date().toISOString();
 
@@ -65,19 +67,26 @@ export function buildReportMeta(options: BuildReportMetaOptions = {}): AuditRepo
         targetUrl,
         executedAt,
         runtimeMode,
+        executionMethod: execution?.executionMethod ?? (
+            runtimeMode === "extension"
+                ? "extension"
+                : /jsdom/i.test(navigator.userAgent) ? "jsdom" : "in-page"
+        ),
+        ...(execution?.browserName ? { browserName: execution.browserName } : {}),
+        ...(execution?.browserVersion ? { browserVersion: execution.browserVersion } : {}),
+        ...(execution?.headless !== undefined ? { headless: execution.headless } : {}),
+        ...(execution?.httpStatus !== undefined ? { httpStatus: execution.httpStatus } : {}),
+        ...(execution?.loadResult ? { loadResult: execution.loadResult } : {}),
         wahVersion: WAH_VERSION,
         url: targetUrl,
         date: executedAt,
-        viewport: {
-            width,
-            height
-        },
+        viewport: execution?.viewport ?? { width, height },
         breakpoint: {
             name: breakpointInfo.name,
             label: breakpointInfo.label,
             devices: breakpointInfo.devices
         },
-        userAgent: navigator.userAgent,
+        userAgent: execution?.userAgent ?? navigator.userAgent,
         version: WAH_VERSION,
         mode: WAH_MODE,
         issueCountBySeverity: {

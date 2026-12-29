@@ -8,8 +8,9 @@ export function checkMissingAlt(): AuditIssue[] {
 
     document.querySelectorAll("img").forEach((img) => {
         if (shouldIgnore(img)) return;
-        const alt = img.getAttribute("alt");
-        if (!alt || alt.trim() === "") {
+        // An empty alt is the standard way to mark a decorative image. Only a
+        // missing attribute is certainly an omission; empty alt must stay valid.
+        if (!img.hasAttribute("alt")) {
             issues.push({
                 rule: RULE_IDS.accessibility.imgMissingAlt,
                 message: "Image missing alt attribute",

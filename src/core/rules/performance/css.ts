@@ -14,8 +14,9 @@ export function checkScriptWithoutDefer(): AuditIssue[] {
         const hasAsync = script.hasAttribute("async");
         const hasType = script.getAttribute("type");
         const isModule = hasType === "module";
+        const isNoModule = script.hasAttribute("nomodule") || Boolean((script as HTMLScriptElement).noModule);
 
-        if (!hasDefer && !hasAsync && !isModule) {
+        if (!hasDefer && !hasAsync && !isModule && !isNoModule) {
             issues.push({
                 rule: RULE_IDS.performance.scriptWithoutDefer,
                 message: "Script in head should use defer or async to avoid blocking page rendering",

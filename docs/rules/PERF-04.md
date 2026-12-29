@@ -11,7 +11,7 @@ standard
 
 ## Problem
 
-A script in the head is loaded without `defer` or `async`.
+A classic script in the head may block parsing when it executes without `defer` or `async`. Classic scripts marked `nomodule` are skipped by modern module-supporting browsers and are not reported by this rule.
 
 ## Why it matters
 

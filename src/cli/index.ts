@@ -63,7 +63,7 @@ async function main(): Promise<void> {
         failAndExit(`[wah] Could not audit target: ${err instanceof Error ? err.message : String(err)}`);
     }
 
-    const report = buildAuditReport(execution.result, execution.config);
+    const report = buildAuditReport(execution.result, execution.config, undefined, execution.metadata);
     const { baselineReport, comparison } = createCliComparisonContext(report, compareWith);
 
     const serialized = serializeReport(report, format as CliOutputFormat, baselineReport, comparison);

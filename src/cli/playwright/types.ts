@@ -1,4 +1,4 @@
-import type { AuditResult, Locale, ScoringMode } from "../../core/types";
+import type { AuditExecutionMetadata, AuditResult, Locale, ScoringMode } from "../../core/types";
 
 export const VALID_PLAYWRIGHT_BROWSERS = ["chromium", "firefox", "webkit"] as const;
 
@@ -14,6 +14,7 @@ export interface PlaywrightPage {
 
 export interface PlaywrightBrowser {
     newPage(): Promise<PlaywrightPage>;
+    version(): string;
     close(): Promise<void>;
 }
 
@@ -29,6 +30,11 @@ export interface RunPlaywrightAuditOptions {
     waitFor?: string;
     locale: Locale;
     scoringMode: ScoringMode;
+}
+
+export interface PlaywrightAuditExecution {
+    result: AuditResult;
+    metadata: AuditExecutionMetadata;
 }
 
 export interface SerializedAuditResult extends AuditResult {

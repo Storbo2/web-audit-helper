@@ -17,9 +17,9 @@ export const accessibilityControlsMetadataOverrides = defineMetadataOverrides([
         standardLabel: "WCAG 2.1 - 4.1.2 Name, Role, Value"
     }],
     [RULE_IDS.accessibility.controlMissingIdOrName, {
-        defaultSeverity: "critical",
-        title: "Form control missing id or name",
-        fix: "Add stable id or name attributes to form controls so labels and scripts can target them.",
+        defaultSeverity: "recommendation",
+        title: "Form control lacks accessible name and identifier",
+        fix: "Give the control an accessible name. Add id/name when needed for labels, form submission, or stable programmatic targeting.",
         standardType: "heuristic",
         standardLabel: "Heuristic / best practice"
     }],

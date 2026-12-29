@@ -11,7 +11,7 @@ heuristic
 
 ## Problem
 
-Elements use large fixed pixel widths that do not adapt to smaller screens.
+Elements use large fixed pixel widths that do not adapt to smaller screens. A wide child contained by an overflowing horizontal scroller is excluded because its scroll area does not imply page-level overflow.
 
 ## Why it matters
 

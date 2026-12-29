@@ -3,6 +3,51 @@ import { getCssSelector } from "../../../utils/dom";
 import { RULE_IDS } from "../../config/ruleIds";
 import { shouldIgnore } from "./helpers";
 
+function hasDeclaredVisibleFocusRule(el: HTMLElement): boolean {
+    const inspectRules = (rules: CSSRuleList): boolean => {
+        for (const rule of Array.from(rules)) {
+            if ("selectorText" in rule && "style" in rule) {
+                const styleRule = rule as CSSStyleRule;
+                if (!styleRule.selectorText.includes(":focus-visible")) continue;
+
+                const baseSelectors = styleRule.selectorText
+                    .split(",")
+                    // Match the target independently of its current focus state;
+                    // the rule is checking a declared keyboard-focus alternative.
+                    .map((selector) => selector.replace(/:focus-visible/g, "").trim());
+                let matches = false;
+                try {
+                    matches = baseSelectors.some((selector) => el.matches(selector));
+                } catch { /* Ignore selectors that cannot be evaluated after pseudo-class removal. */ }
+                if (!matches) continue;
+
+                const declaration = styleRule.style;
+                const outlineVisible = declaration.outlineStyle !== "none" &&
+                    (declaration.outlineStyle !== "" || parseFloat(declaration.outlineWidth) > 0);
+                const boxShadowVisible = declaration.boxShadow !== "" && declaration.boxShadow !== "none";
+                const borderVisible = parseFloat(declaration.borderWidth) > 0 && declaration.borderStyle !== "none";
+                const backgroundVisible = declaration.backgroundColor !== "" && declaration.backgroundColor !== "transparent";
+                if (outlineVisible || boxShadowVisible || borderVisible || backgroundVisible) return true;
+                continue;
+            }
+
+            if ("cssRules" in rule) {
+                try {
+                    if (inspectRules((rule as CSSGroupingRule).cssRules)) return true;
+                } catch { /* A cross-origin stylesheet can hide its rules. */ }
+            }
+        }
+        return false;
+    };
+
+    for (const sheet of Array.from(document.styleSheets)) {
+        try {
+            if (inspectRules(sheet.cssRules)) return true;
+        } catch { /* Cross-origin CSS is not readable by page scripts. */ }
+    }
+    return false;
+}
+
 export function checkNestedInteractiveElements(): AuditIssue[] {
     const issues: AuditIssue[] = [];
     const interactiveSelectors = "a, button, input, select, textarea, [role='button'], [role='link']";
@@ -44,6 +89,7 @@ export function checkFocusNotVisible(sampleLimit: number = 100): AuditIssue[] {
             htmlEl.classList.contains("outline-none");
 
         if (hasInlineOutlineNone || hasNoFocusClass) {
+            if (hasDeclaredVisibleFocusRule(htmlEl)) return;
             const boxShadow = style.boxShadow;
             const border = style.border;
 

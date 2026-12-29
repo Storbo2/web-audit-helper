@@ -11,7 +11,7 @@ standard
 
 ## Problem
 
-Informative images are missing alternative text in the `alt` attribute.
+An image is missing the `alt` attribute. An explicit empty `alt=""` is accepted as the HTML signal that the image is decorative or redundant in its context.
 
 ## Why it matters
 
@@ -19,7 +19,7 @@ Screen reader users need alternative text to understand the meaning and purpose 
 
 ## How to fix
 
-Add meaningful `alt` text for informative images. Use `alt=""` only for decorative images.
+Add meaningful `alt` text for informative images. Keep `alt=""` for decorative images and images that duplicate adjacent link text. If a linked image is the only content of a link, provide an informative `alt` so the link has a name.
 
 ## Bad example
 

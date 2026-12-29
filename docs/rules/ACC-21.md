@@ -11,7 +11,7 @@ standard
 
 ## Problem
 
-Interactive elements do not show a clear visible focus indicator.
+Interactive elements explicitly disable their outline and WAH finds no matching visible `:focus-visible` style rule. This stylesheet inspection is a heuristic; it does not prove the keyboard focus appearance of every control in every state.
 
 ## Why it matters
 
@@ -19,7 +19,7 @@ Keyboard users must see where focus is to navigate reliably through controls and
 
 ## How to fix
 
-Do not remove browser focus styles unless you provide an equal or stronger custom focus indicator.
+Use the keyboard to verify a clear focus indicator. Do not remove browser focus styles unless you provide an equal or stronger custom focus indicator, commonly with `:focus-visible`.
 
 ## Bad example
 

@@ -39,13 +39,20 @@ export function checkControlsWithoutIdOrName(): AuditIssue[] {
         const control = el as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
         const id = (control.id || "").trim();
         const name = (control.getAttribute("name") || "").trim();
+        const ariaLabel = (control.getAttribute("aria-label") || "").trim();
+        const labelledBy = (control.getAttribute("aria-labelledby") || "")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .some((labelId) => Boolean(document.getElementById(labelId)?.textContent?.trim()));
+        const associatedLabels = "labels" in control && Boolean((control as HTMLInputElement).labels?.length);
 
-        if (id || name) return;
+        if (id || name || ariaLabel || labelledBy || associatedLabels) return;
 
         issues.push({
             rule: RULE_IDS.accessibility.controlMissingIdOrName,
-            message: "Form control is missing both id and name",
-            severity: "critical",
+            message: "Form control has no accessible name or id/name for form targeting",
+            severity: "recommendation",
             category: "accessibility",
             element: control as HTMLElement,
             selector: getCssSelector(control)

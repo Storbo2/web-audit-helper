@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { AuditResult } from "../../core/types";
-import type { PlaywrightPage, RunPlaywrightAuditOptions, SerializedAuditResult } from "./types";
+import type { PlaywrightAuditExecution, PlaywrightPage, RunPlaywrightAuditOptions, SerializedAuditResult } from "./types";
 
 export function sanitizeAuditResult(result: AuditResult): AuditResult {
     return {
@@ -27,8 +27,8 @@ export function resolveRuntimeScriptPath(): string {
     throw new Error("Could not locate dist/external-runtime.iife.js. Run `npm run build` before using --browser.");
 }
 
-export async function prepareAuditPage(page: PlaywrightPage, options: RunPlaywrightAuditOptions, runtimeScriptPath: string): Promise<void> {
-    await page.goto(options.target, { waitUntil: "domcontentloaded" });
+export async function prepareAuditPage(page: PlaywrightPage, options: RunPlaywrightAuditOptions, runtimeScriptPath: string): Promise<number | null> {
+    const response = await page.goto(options.target, { waitUntil: "domcontentloaded" });
 
     if (options.waitFor) {
         await page.waitForSelector(options.waitFor, { state: "attached", timeout: 15000 });
@@ -37,6 +37,9 @@ export async function prepareAuditPage(page: PlaywrightPage, options: RunPlaywri
     }
 
     await page.addScriptTag({ path: runtimeScriptPath });
+    return response && typeof response === "object" && "status" in response && typeof response.status === "function"
+        ? response.status()
+        : null;
 }
 
 export async function evaluatePlaywrightAudit(
@@ -88,4 +91,27 @@ export async function evaluatePlaywrightAudit(
     });
 
     return sanitizeAuditResult(result as SerializedAuditResult);
+}
+
+export async function readPlaywrightExecutionMetadata(
+    page: PlaywrightPage,
+    browserVersion: string,
+    browserName: RunPlaywrightAuditOptions["browser"],
+    httpStatus: number | null
+): Promise<PlaywrightAuditExecution["metadata"]> {
+    const observed = await page.evaluate(() => ({
+        userAgent: navigator.userAgent,
+        viewport: { width: window.innerWidth, height: window.innerHeight }
+    }), undefined);
+
+    return {
+        executionMethod: "playwright",
+        browserName,
+        browserVersion,
+        headless: true,
+        userAgent: observed.userAgent,
+        viewport: observed.viewport,
+        httpStatus,
+        loadResult: httpStatus === null ? "unknown" : httpStatus >= 200 && httpStatus < 400 ? "loaded" : "http-error"
+    };
 }

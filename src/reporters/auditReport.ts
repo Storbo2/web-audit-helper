@@ -1,4 +1,4 @@
-import type { AuditResult, AuditReport, WAHConfig } from "../core/types";
+import type { AuditExecutionMetadata, AuditResult, AuditReport, WAHConfig } from "../core/types";
 import type { EnrichedRegisteredRule } from "../core/config/registry";
 import { createCoreRuleRegistry } from "../core/config/registry";
 import { buildCategories, buildReportScore, buildReportStatsFromCategories, buildReportMeta } from "./builder";
@@ -9,7 +9,8 @@ import { computeCategoryScores, computeScore, filterIssuesForScoring, getAdjuste
 export function buildAuditReport(
     result: AuditResult,
     config?: WAHConfig,
-    registry: ReadonlyArray<EnrichedRegisteredRule> = createCoreRuleRegistry()
+    registry: ReadonlyArray<EnrichedRegisteredRule> = createCoreRuleRegistry(),
+    execution?: AuditExecutionMetadata
 ): AuditReport {
     const settings = getSettings();
     const filteredIssues = filterIssuesForScoring(result.issues, settings.scoringMode);
@@ -17,7 +18,7 @@ export function buildAuditReport(
     const categories = buildCategories({ ...result, issues: filteredIssues }, byCategoryScores, registry);
     const stats = buildReportStatsFromCategories(categories, registry.length);
     const score = buildReportScore(categories, computeScore(result.issues));
-    const meta = buildReportMeta({ runtimeMode: config?.runtimeMode });
+    const meta = buildReportMeta({ runtimeMode: config?.runtimeMode, execution });
     const rulesExecuted = result.metrics?.executedRules ?? stats.totalRulesAvailable;
     const rulesSkipped = result.metrics?.skippedRules ?? Math.max(stats.totalRulesAvailable - rulesExecuted, 0);
     const totalAuditMs = result.metrics?.totalMs ?? 0;

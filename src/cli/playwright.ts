@@ -1,7 +1,7 @@
 import type { AuditResult } from "../core/types";
 import { launchPlaywrightBrowser, loadPlaywrightModule, resolveBrowserType } from "./playwright/module";
-import { evaluatePlaywrightAudit, prepareAuditPage, resolveRuntimeScriptPath } from "./playwright/runtime";
-import type { RunPlaywrightAuditOptions } from "./playwright/types";
+import { evaluatePlaywrightAudit, prepareAuditPage, readPlaywrightExecutionMetadata, resolveRuntimeScriptPath } from "./playwright/runtime";
+import type { PlaywrightAuditExecution, RunPlaywrightAuditOptions } from "./playwright/types";
 export { VALID_PLAYWRIGHT_BROWSERS } from "./playwright/types";
 export { sanitizeAuditResult } from "./playwright/runtime";
 export type { PlaywrightBrowserName, RunPlaywrightAuditOptions } from "./playwright/types";
@@ -16,6 +16,10 @@ export function isHttpTarget(target: string): boolean {
 }
 
 export async function runPlaywrightAudit(options: RunPlaywrightAuditOptions): Promise<AuditResult> {
+    return (await runPlaywrightAuditDetailed(options)).result;
+}
+
+export async function runPlaywrightAuditDetailed(options: RunPlaywrightAuditOptions): Promise<PlaywrightAuditExecution> {
     const playwright = await loadPlaywrightModule();
     const browserType = resolveBrowserType(playwright, options.browser);
     const runtimeScriptPath = resolveRuntimeScriptPath();
@@ -24,8 +28,12 @@ export async function runPlaywrightAudit(options: RunPlaywrightAuditOptions): Pr
 
     try {
         const page = await browser.newPage();
-        await prepareAuditPage(page, options, runtimeScriptPath);
-        return await evaluatePlaywrightAudit(page, options);
+        const httpStatus = await prepareAuditPage(page, options, runtimeScriptPath);
+        const [result, metadata] = await Promise.all([
+            evaluatePlaywrightAudit(page, options),
+            readPlaywrightExecutionMetadata(page, browser.version(), options.browser, httpStatus)
+        ]);
+        return { result, metadata };
     } finally {
         await browser.close();
     }

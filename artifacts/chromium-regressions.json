@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "1.0",
+  "executionMethod": "playwright",
+  "browser": {
+    "name": "chromium",
+    "version": "151.0.7922.34",
+    "headless": true
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.7922.34 Safari/537.36",
+  "url": "http://127.0.0.1:5510/tests/fixtures/chromium-regressions.html",
+  "status": 200,
+  "findings": [
+    {
+      "rule": "ACC-22",
+      "message": "Font size too small (9px)",
+      "severity": "critical",
+      "selector": "#small-svg-label"
+    },
+    {
+      "rule": "ACC-02",
+      "message": "Image missing alt attribute",
+      "severity": "critical",
+      "selector": "#informative-image"
+    },
+    {
+      "rule": "ACC-02",
+      "message": "Image missing alt attribute",
+      "severity": "critical",
+      "selector": "#link-image"
+    },
+    {
+      "rule": "ACC-03",
+      "message": "Link is missing an accessible name",
+      "severity": "warning",
+      "selector": "#image-only-link"
+    },
+    {
+      "rule": "ACC-09",
+      "message": "No H1 heading found",
+      "severity": "warning"
+    },
+    {
+      "rule": "ACC-24",
+      "message": "Missing skip link to main content",
+      "severity": "recommendation"
+    },
+    {
+      "rule": "SEM-04",
+      "message": "No main element found for main content",
+      "severity": "warning"
+    },
+    {
+      "rule": "SEO-02",
+      "message": "Missing meta description",
+      "severity": "warning"
+    },
+    {
+      "rule": "SEO-05",
+      "message": "Missing canonical link",
+      "severity": "recommendation"
+    },
+    {
+      "rule": "SEO-06",
+      "message": "Meta robots explicitly requests no indexing (\"noindex\"); confirm this matches the site indexing policy.",
+      "severity": "recommendation",
+      "selector": "html > head > meta:nth-of-type(3)"
+    },
+    {
+      "rule": "SEO-07",
+      "message": "Missing Open Graph meta tags: og:title, og:description, og:image",
+      "severity": "recommendation"
+    },
+    {
+      "rule": "SEO-08",
+      "message": "Missing Twitter Card meta tags",
+      "severity": "recommendation"
+    },
+    {
+      "rule": "QLT-02",
+      "message": "Link has dummy href: \"#\"",
+      "severity": "recommendation",
+      "selector": "#image-only-link"
+    },
+    {
+      "rule": "QLT-02",
+      "message": "Link has dummy href: \"#\"",
+      "severity": "recommendation",
+      "selector": "#text-image-link"
+    },
+    {
+      "rule": "UX-01",
+      "message": "Touch target too small (1x17px, recommended: 44x44px)",
+      "severity": "recommendation",
+      "selector": "#image-only-link"
+    },
+    {
+      "rule": "UX-01",
+      "message": "Touch target too small (43x17px, recommended: 44x44px)",
+      "severity": "recommendation",
+      "selector": "#text-image-link"
+    },
+    {
+      "rule": "UX-01",
+      "message": "Touch target too small (40x21px, recommended: 44x44px)",
+      "severity": "recommendation",
+      "selector": "#focus-target"
+    },
+    {
+      "rule": "UX-01",
+      "message": "Touch target too small (177x21px, recommended: 44x44px)",
+      "severity": "recommendation",
+      "selector": "input"
+    },
+    {
+      "rule": "IMG-01",
+      "message": "Image missing width and height attributes/styles",
+      "severity": "warning",
+      "selector": "#decorative-image"
+    },
+    {
+      "rule": "IMG-01",
+      "message": "Image missing width and height attributes/styles",
+      "severity": "warning",
+      "selector": "#informative-image"
+    },
+    {
+      "rule": "IMG-01",
+      "message": "Image missing width and height attributes/styles",
+      "severity": "warning",
+      "selector": "#link-image"
+    },
+    {
+      "rule": "IMG-01",
+      "message": "Image missing width and height attributes/styles",
+      "severity": "warning",
+      "selector": "body > div:nth-of-type(1) > a:nth-of-type(2) > img"
+    },
+    {
+      "rule": "IMG-01",
+      "message": "Image missing width and height attributes/styles",
+      "severity": "warning",
+      "selector": "#unreserved-image"
+    },
+    {
+      "rule": "IMG-01",
+      "message": "Image missing width and height attributes/styles",
+      "severity": "warning",
+      "selector": "#late-unreserved"
+    },
+    {
+      "rule": "IMG-02",
+      "message": "Image should use loading='lazy' for optimization",
+      "severity": "recommendation",
+      "selector": "#decorative-image"
+    },
+    {
+      "rule": "IMG-02",
+      "message": "Image should use loading='lazy' for optimization",
+      "severity": "recommendation",
+      "selector": "#informative-image"
+    },
+    {
+      "rule": "IMG-02",
+      "message": "Image should use loading='lazy' for optimization",
+      "severity": "recommendation",
+      "selector": "#link-image"
+    },
+    {
+      "rule": "IMG-02",
+      "message": "Image should use loading='lazy' for optimization",
+      "severity": "recommendation",
+      "selector": "body > div:nth-of-type(1) > a:nth-of-type(2) > img"
+    },
+    {
+      "rule": "IMG-02",
+      "message": "Image should use loading='lazy' for optimization",
+      "severity": "recommendation",
+      "selector": "#reserved-image"
+    },
+    {
+      "rule": "IMG-02",
+      "message": "Image should use loading='lazy' for optimization",
+      "severity": "recommendation",
+      "selector": "#unreserved-image"
+    },
+    {
+      "rule": "IMG-02",
+      "message": "Image should use loading='lazy' for optimization",
+      "severity": "recommendation",
+      "selector": "#late-reserved"
+    },
+    {
+      "rule": "IMG-02",
+      "message": "Image should use loading='lazy' for optimization",
+      "severity": "recommendation",
+      "selector": "#late-unreserved"
+    },
+    {
+      "rule": "IMG-03",
+      "message": "Image should use decoding='async' for improved performance",
+      "severity": "recommendation",
+      "selector": "#decorative-image"
+    },
+    {
+      "rule": "IMG-03",
+      "message": "Image should use decoding='async' for improved performance",
+      "severity": "recommendation",
+      "selector": "#informative-image"
+    },
+    {
+      "rule": "IMG-03",
+      "message": "Image should use decoding='async' for improved performance",
+      "severity": "recommendation",
+      "selector": "#link-image"
+    },
+    {
+      "rule": "IMG-03",
+      "message": "Image should use decoding='async' for improved performance",
+      "severity": "recommendation",
+      "selector": "body > div:nth-of-type(1) > a:nth-of-type(2) > img"
+    },
+    {
+      "rule": "IMG-03",
+      "message": "Image should use decoding='async' for improved performance",
+      "severity": "recommendation",
+      "selector": "#reserved-image"
+    },
+    {
+      "rule": "IMG-03",
+      "message": "Image should use decoding='async' for improved performance",
+      "severity": "recommendation",
+      "selector": "#unreserved-image"
+    },
+    {
+      "rule": "IMG-03",
+      "message": "Image should use decoding='async' for improved performance",
+      "severity": "recommendation",
+      "selector": "#late-reserved"
+    },
+    {
+      "rule": "IMG-03",
+      "message": "Image should use decoding='async' for improved performance",
+      "severity": "recommendation",
+      "selector": "#late-unreserved"
+    },
+    {
+      "rule": "PERF-01",
+      "message": "Image should use srcset attribute for responsive images",
+      "severity": "recommendation",
+      "selector": "#decorative-image"
+    },
+    {
+      "rule": "PERF-01",
+      "message": "Image should use srcset attribute for responsive images",
+      "severity": "recommendation",
+      "selector": "#informative-image"
+    },
+    {
+      "rule": "PERF-01",
+      "message": "Image should use srcset attribute for responsive images",
+      "severity": "recommendation",
+      "selector": "#link-image"
+    },
+    {
+      "rule": "PERF-01",
+      "message": "Image should use srcset attribute for responsive images",
+      "severity": "recommendation",
+      "selector": "body > div:nth-of-type(1) > a:nth-of-type(2) > img"
+    },
+    {
+      "rule": "PERF-01",
+      "message": "Image should use srcset attribute for responsive images",
+      "severity": "recommendation",
+      "selector": "#reserved-image"
+    },
+    {
+      "rule": "PERF-01",
+      "message": "Image should use srcset attribute for responsive images",
+      "severity": "recommendation",
+      "selector": "#unreserved-image"
+    },
+    {
+      "rule": "PERF-01",
+      "message": "Image should use srcset attribute for responsive images",
+      "severity": "recommendation",
+      "selector": "#late-reserved"
+    },
+    {
+      "rule": "PERF-01",
+      "message": "Image should use srcset attribute for responsive images",
+      "severity": "recommendation",
+      "selector": "#late-unreserved"
+    },
+    {
+      "rule": "PERF-04",
+      "message": "Script in head should use defer or async to avoid blocking page rendering",
+      "severity": "warning",
+      "selector": "#blocking-script"
+    },
+    {
+      "rule": "PERF-06",
+      "message": "Found 8 static resources. Ensure Cache-Control headers are configured on your server for optimal performance.",
+      "severity": "recommendation",
+      "selector": "#nomodule-script"
+    }
+  ],
+  "evidence": {
+    "noModuleExecuted": false,
+    "focus": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px"
+    },
+    "svg": {
+      "found": true,
+      "fontSize": "9px"
+    },
+    "horizontalScroller": {
+      "viewport": 390,
+      "documentWidth": 390,
+      "scrollerWidth": 360,
+      "trackWidth": 1374
+    },
+    "cls": {
+      "unreservedDelta": 66,
+      "reservedDelta": 0,
+      "cumulativeLayoutShift": 0
+    },
+    "uncertainty": [
+      "Focus styling is checked for the first Tab stop in this fixture; the auditor uses stylesheet-selector heuristics for other controls.",
+      "CLS evidence is measured on this synthetic Chromium fixture and does not predict every font/image/network timing on arbitrary sites."
+    ]
+  }
+}

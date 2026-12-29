@@ -7,6 +7,13 @@ export interface AuditReportMeta {
     targetUrl: string;
     executedAt: string;
     runtimeMode: RuntimeMode;
+    /** The environment that actually inspected the page (not whether the UI was headless). */
+    executionMethod?: "in-page" | "jsdom" | "playwright" | "extension";
+    browserName?: string;
+    browserVersion?: string;
+    headless?: boolean | null;
+    httpStatus?: number | null;
+    loadResult?: "loaded" | "http-error" | "unknown";
     wahVersion: string;
     url?: string;
     date: string;
@@ -36,6 +43,17 @@ export interface AuditReportMeta {
         severities?: string[];
         categories?: string[];
     };
+}
+
+export interface AuditExecutionMetadata {
+    executionMethod: "in-page" | "jsdom" | "playwright" | "extension";
+    browserName?: string;
+    browserVersion?: string;
+    headless?: boolean | null;
+    viewport?: { width: number; height: number };
+    userAgent?: string;
+    httpStatus?: number | null;
+    loadResult?: "loaded" | "http-error" | "unknown";
 }
 
 export interface AuditReportScore {
